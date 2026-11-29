@@ -99,6 +99,9 @@ LIKE_FIRST_DATE_COL = 'first_liked_date'
 # Ledger entries whose live likeStatus is no longer LIKE. Reported only, never
 # auto-removed: the ledger never forgetting is what stops re-like loops.
 UNLIKED_DETECTED_TSV_FILE = '_unliked_detected.tsv'
+# Explicit non-like server statuses that demote a stale LIKE in _tracks_db.tsv.
+# Blank/NaN values are excluded so partial metadata rows never clear a LIKE.
+DEMOTABLE_UNLIKED_STATUSES = ('INDIFFERENT', 'DISLIKE')
 
 # NOT LIKE subset
 NOT_LIKE_TOKS = ['not like', '_not_like', ' dislike', 'thumbs_down']
@@ -2023,26 +2026,58 @@ class YTMusicPlaylists:
                   f"{track_str}. Skipping album metadata.")
         return pd.Series(row, name=video_id, dtype=object)
 
-    def _track_db_new_or_newly_liked_tracks(self, track_db, tracks_no_meta):
-        ignored = set()
-        if os.path.exists(self.duplicate_tracks_tsv):
-            ignored = set(self._read_tsv(self.duplicate_tracks_tsv, index_col=None)['videoId'])
-        new_track_ids = set(tracks_no_meta.index) - set(track_db.index) - ignored
-        if 'title' in track_db.columns:
-            missing_ids = set(track_db.index[track_db['title'].isna()])
-            new_track_ids |= (missing_ids & set(tracks_no_meta.index)) - ignored
-        # Find existing tracks whose status changed to LIKE, and queue them for re-scraping
-        existing = tracks_no_meta[~tracks_no_meta.index.isin(new_track_ids)]
+    def _track_db_new_or_newly_liked_tracks(
+        self, track_db: pd.DataFrame, tracks_no_meta: pd.DataFrame
+    ) -> pd.DataFrame:
+      """Selects new, missing-title, or likeStatus-changed tracks to update.
+
+      Queues tracks that are absent from `track_db`, missing a title, promoted
+      to `LIKE`, or demoted from `LIKE` to an explicit `INDIFFERENT`/`DISLIKE`
+      status in `tracks_no_meta` (ignoring blank/NaN statuses so partial rows
+      cannot erase an existing `LIKE`).
+
+      Args:
+        track_db (pd.DataFrame): Existing track database indexed by videoId.
+        tracks_no_meta (pd.DataFrame): Latest playlist/library tracks indexed by
+          videoId.
+
+      Returns:
+        pd.DataFrame: Subset of `tracks_no_meta` queued for `_track_db_update`.
+      """
+      ignored = set()
+      if os.path.exists(self.duplicate_tracks_tsv):
+        ignored = set(
+            self._read_tsv(self.duplicate_tracks_tsv, index_col=None)['videoId']
+        )
+      new_track_ids = set(tracks_no_meta.index) - set(track_db.index) - ignored
+      if 'title' in track_db.columns:
+        missing_ids = set(track_db.index[track_db['title'].isna()])
+        new_track_ids |= (missing_ids & set(tracks_no_meta.index)) - ignored
+
+      # Queue existing tracks whose likeStatus transitioned to or from LIKE.
+      existing = tracks_no_meta[~tracks_no_meta.index.isin(new_track_ids)]
+      if 'likeStatus' in track_db.columns and 'likeStatus' in existing.columns:
         tracks_no_meta_liked = existing[existing['likeStatus'] == 'LIKE']
         track_db_not_liked = track_db[track_db['likeStatus'] != 'LIKE']
-        new_track_rating = set(track_db_not_liked.index) & set(
-            tracks_no_meta_liked.index)
-        print(f'Re-adding {len(new_track_rating)} tracks now LIKE')
-        track_db = track_db[~track_db.index.isin(new_track_rating)]
-        new_track_ids |= new_track_rating
-        # Get metadata for new/changed traks
-        new_tracks_no_meta = tracks_no_meta.loc[list(new_track_ids)]
-        return new_tracks_no_meta
+        newly_liked = (
+            set(track_db_not_liked.index) & set(tracks_no_meta_liked.index)
+        ) - ignored
+        print(f'Re-adding {len(newly_liked)} tracks now LIKE')
+
+        tracks_no_meta_unliked = existing[
+            existing['likeStatus'].isin(DEMOTABLE_UNLIKED_STATUSES)
+        ]
+        track_db_liked = track_db[track_db['likeStatus'] == 'LIKE']
+        newly_unliked = (
+            set(track_db_liked.index) & set(tracks_no_meta_unliked.index)
+        ) - ignored
+        print(f'Demoting {len(newly_unliked)} tracks no longer LIKE')
+
+        new_track_ids |= newly_liked | newly_unliked
+
+      # Get metadata for new/changed tracks.
+      new_tracks_no_meta = tracks_no_meta.loc[sorted(new_track_ids)]
+      return new_tracks_no_meta
 
     def _track_db_update(self, track_db, new_tracks, verbose=False):
         print(f"Track database has {len(track_db)} tracks")

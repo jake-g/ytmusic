@@ -885,6 +885,96 @@ class BugfixRegressionTests(unittest.TestCase):
     self.assertEqual(list(queued.index), ['v1'])
     self.assertEqual(queued.loc['v1', 'title'], 'Choke Enough')
 
+  def test_track_db_queues_like_demotions_and_ignores_blank_status(
+      self,
+  ) -> None:
+    """Verifies LIKE->INDIFFERENT/DISLIKE are queued while NaN/blank are not."""
+    track_db = pd.DataFrame(
+        {
+            'title': ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'],
+            'likeStatus': [
+                'LIKE',
+                'LIKE',
+                'INDIFFERENT',
+                'LIKE',
+                'LIKE',
+                'LIKE',
+            ],
+        },
+        index=pd.Index(
+            ['v_indiff', 'v_dislike', 'v_promoted', 'v_nan', 'v_empty', 'v_ok'],
+            name='videoId',
+        ),
+    )
+    no_meta = pd.DataFrame(
+        {
+            'title': ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'],
+            'likeStatus': [
+                'INDIFFERENT',
+                'DISLIKE',
+                'LIKE',
+                float('nan'),
+                '',
+                'LIKE',
+            ],
+        },
+        index=pd.Index(
+            ['v_indiff', 'v_dislike', 'v_promoted', 'v_nan', 'v_empty', 'v_ok'],
+            name='videoId',
+        ),
+    )
+    queued = self.yt_pl._track_db_new_or_newly_liked_tracks(track_db, no_meta)
+    self.assertEqual(
+        list(queued.index), ['v_dislike', 'v_indiff', 'v_promoted']
+    )
+    self.assertEqual(queued.loc['v_indiff', 'likeStatus'], 'INDIFFERENT')
+    self.assertEqual(queued.loc['v_dislike', 'likeStatus'], 'DISLIKE')
+    self.assertEqual(queued.loc['v_promoted', 'likeStatus'], 'LIKE')
+
+  def test_track_db_update_persists_demoted_like_status(self) -> None:
+    """Verifies LIKE->INDIFFERENT/DISLIKE demotions persist to _tracks_db."""
+    self.yt_pl.track_db_tsv = os.path.join(self._tmp.name, '_tracks_db.tsv')
+    track_db = pd.DataFrame(
+        {
+            'title': ['Song A', 'Song B', 'Song C'],
+            'artist': ['Art A', 'Art B', 'Art C'],
+            'album': ['Alb A', 'Alb B', 'Alb C'],
+            'likeStatus': ['LIKE', 'LIKE', 'LIKE'],
+        },
+        index=pd.Index(['v1', 'v2', 'v3'], name='videoId'),
+    )
+    no_meta = pd.DataFrame(
+        {
+            'title': ['Song A', 'Song B', 'Song C'],
+            'artist': ['Art A', 'Art B', 'Art C'],
+            'album': ['Alb A', 'Alb B', 'Alb C'],
+            'likeStatus': ['INDIFFERENT', 'DISLIKE', 'LIKE'],
+        },
+        index=pd.Index(['v1', 'v2', 'v3'], name='videoId'),
+    )
+    queued = self.yt_pl._track_db_new_or_newly_liked_tracks(track_db, no_meta)
+    with patch.object(
+        self.yt_pl,
+        '_track_db_get_track_info',
+        side_effect=lambda row: pd.Series(
+            row.to_dict(), name=row.name, dtype=object
+        ),
+    ):
+      updated = self.yt_pl._track_db_update(track_db, queued)
+
+    self.assertEqual(len(updated), 3)
+    self.assertEqual(updated.loc['v1', 'likeStatus'], 'INDIFFERENT')
+    self.assertEqual(updated.loc['v2', 'likeStatus'], 'DISLIKE')
+    self.assertEqual(updated.loc['v3', 'likeStatus'], 'LIKE')
+
+    reloaded = self.yt_pl._read_tsv(
+        self.yt_pl.track_db_tsv, use_track_defaults=True
+    )
+    self.assertEqual(len(reloaded), 3)
+    self.assertEqual(reloaded.loc['v1', 'likeStatus'], 'INDIFFERENT')
+    self.assertEqual(reloaded.loc['v2', 'likeStatus'], 'DISLIKE')
+    self.assertEqual(reloaded.loc['v3', 'likeStatus'], 'LIKE')
+
   def test_local_tsv_preserves_title_column(self):
     """Verifies playlist_get_info(use_local_tsvs=True) keeps title column."""
     tsv = os.path.join(self._tmp.name, 'my mix.tsv')
