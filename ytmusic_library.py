@@ -1677,7 +1677,8 @@ class YTMusicPlaylists:
 
         # Update like or not_like tracks that need manual review
         need_review = self.get_like_not_like_tracks_to_review()
-        need_review.to_csv(self.need_rate_tsv, sep='\t', index=True)
+        need_review.sort_index(kind='mergesort').to_csv(
+            self.need_rate_tsv, sep='\t', index=True)
 
         # Update playlist counts for radio playlists
         self.update_radio_counts(
@@ -1698,9 +1699,14 @@ class YTMusicPlaylists:
 
     def _save_tsv(self, df, path, index=True):
         df = df.copy()
-        # 1. Ensure index alignment
+        # 1. Ensure index alignment and deterministic row order for DB TSVs
         if index and df.index.name is None:
             df.index.name = 'videoId'
+        if os.path.basename(path).startswith('_'):
+            if index:
+                df = df.sort_index(kind='mergesort')
+            elif 'videoId' in df.columns:
+                df = df.sort_values('videoId', kind='mergesort')
 
         # Fill NaN values with empty strings before converting to string.
         # Cast to object first: pandas 3 warns (4 raises) on filling a
