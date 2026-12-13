@@ -19,7 +19,7 @@ else
     endif
 endif
 
-.PHONY: help run run-no-backup clean-playlists radio-counts prune-deleted analytics test format auth auth-update clean commit-playlists
+.PHONY: help run run-and-commit run-no-backup clean-playlists radio-counts prune-deleted analytics test format auth auth-update clean commit-playlists
 
 # Default target
 help:
@@ -28,6 +28,7 @@ help:
 	@echo "========================================================="
 	@echo "Library Sync:"
 	@echo "  make run                 - Run full library backup & sync"
+	@echo "  make run-and-commit      - Run full backup & commit playlists/logs on success"
 	@echo "  make run-no-backup       - Run backup skipping playlist TSV downloads"
 	@echo ""
 	@echo "Maintenance:"
@@ -44,6 +45,8 @@ help:
 run:
 	@echo "Starting YTMusic Library Backup & Sync..."
 	@$(PYTHON) ytmusic_library.py
+
+run-and-commit: run commit-playlists
 
 run-no-backup:
 	@echo "Starting YTMusic Library Backup (skipping playlist backups)..."
