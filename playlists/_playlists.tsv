@@ -39,11 +39,11 @@
 421	zp Dilla	48.0		PLWptjpDqazOyfm7WpqCx4LslGKpZiwblT
 418	zp DJ Premier	39.0		PLWptjpDqazOwf98PA2rFQPyFR7yUFjDsM
 513	zp Beatles	194.0		PLWptjpDqazOw_up8PwXZAKrsh_WadMDW9
-6	ym unrated 2026 rejected	95.0		PLBp22Jbg8oWs
-3	ym 2026 unrated albums	781.0		PLRe2WfVdzLdI
-4	ym 2025 unrated albums	732.0		PLcbw9PKfDB1Q
-5	ym 2024 unrated albums	718.0		PLc11y7O7i4CQ
-7	y mb need like	2050.0	PRIVATE	PLVuG9V3Xuz3I
+3	ym unrated 2026 rejected	149.0		PLBp22Jbg8oWs
+1	ym 2026 unrated albums	883.0	PRIVATE	PLRe2WfVdzLdI
+6	ym 2025 unrated albums	721.0		PLcbw9PKfDB1Q
+7	ym 2024 unrated albums	718.0		PLc11y7O7i4CQ
+2	y mb need like	2164.0	PRIVATE	PLVuG9V3Xuz3I
 46	y 2026 top 50 albums	482.0		PLKVTsDw5ni7c
 28	y 2026 top	29.0		PLWptjpDqazOwXIkcUkfyZ0zoPfi6xn8Kr
 47	y 2025 top 50 albums	609.0		PLckGRVJy6PRI
@@ -80,7 +80,7 @@
 35	y 1980s early top	589.0		PLWptjpDqazOxZOpg32F6Fnax3y5rD_TYU
 36	y 1970s late top	999.0		PLWptjpDqazOxAEvHf-iqI0wmGeeyBIBEE
 100	y 1970s early top	1384.0	PUBLIC	PLWptjpDqazOykS1Jal5_1ZNiepkCT1dFZ
-101	y 1960s late top	1497.0	PUBLIC	PLWptjpDqazOy0lsz47l1CdNT-ufgssNPh
+101	y 1960s late top	1496.0	PUBLIC	PLWptjpDqazOy0lsz47l1CdNT-ufgssNPh
 102	y 1960s early top	531.0		PLWptjpDqazOyYG6VPyxeS2SxuaHCfkzD2
 111	y 1950s top	343.0		PLWptjpDqazOycNROl7uzxlMvVCQlaM-m3
 103	y 1950s late top	385.0		PLWptjpDqazOy0h1lEZ5LnEm9ls9fh9RZr
@@ -132,7 +132,7 @@
 203	xr jazz radio	444.0		PLWptjpDqazOxfhwfZM1ql8dOX6TLC7LIN
 365	xr industrialmusic radio	91.0		PLWptjpDqazOw3o7yoGdny-qsEuGfudU6Y
 253	xr indierock radio	225.0		PLWptjpDqazOzJNUNrn0iSo7tXMOHH7CPi
-241	xr indie radio	1029.0	PRIVATE	PLWptjpDqazOxiDLxxdqpRz9tFlZczrFN9
+241	xr indie radio	1028.0	PRIVATE	PLWptjpDqazOxiDLxxdqpRz9tFlZczrFN9
 349	xr idm radio	330.0		PLWptjpDqazOyPfmECKIsKdsSvD9HXlU1S
 358	xr idm albums	110.0		PLWptjpDqazOwTPGnVsNOO9SJFmksR3rsu
 292	xr icm radio	30.0		PLWptjpDqazOwIeSpwFTzviniXIDxo7tIL
@@ -238,7 +238,7 @@
 171	xr Elephant6 radio	263.0		PLWptjpDqazOyCkLsGcBRaF_2BXLgNbZdB
 55	xr Elephant6	146.0		PLWptjpDqazOyL3pzna7RXkF5mvWXudVJL
 243	xr ElectronicMusic radio	499.0	PRIVATE	PLWptjpDqazOwE5TEpQXQW66bD8p-yUaAu
-244	xr DreamPop radio	831.0	PRIVATE	PLWptjpDqazOzTmTFu__bQXSk77MGqE4jE
+244	xr DreamPop radio	831.0		PLWptjpDqazOzTmTFu__bQXSk77MGqE4jE
 206	xr DreamPop	200.0		PLWptjpDqazOwfe_nRFQn18i6R12uQzvUh
 175	xr DoomMetal radio	125.0		PLWptjpDqazOwCR-iB-2uRFyYAefCGwwA8
 308	xr BinauralMusic radio	31.0		PLWptjpDqazOwg0uL9JgZpUWJK58HlV7_E
@@ -258,7 +258,7 @@
 475	xr 80sHipHop	31.0		PLWptjpDqazOxMtDLxJkybVUWA_M1mh3Wx
 250	xr 70sMusic radio	131.0		PLWptjpDqazOzBY8ZXXdtCf4qBJPrw6gzU
 93	xr 70sMusic	941.0		PLWptjpDqazOwvRUMSFs8Dd7X9AkXVvp7Y
-94	xr 60sMusic	779.0	PUBLIC	PLWptjpDqazOzTAvihnt0PZpLX-bj0JJh2
+94	xr 60sMusic	778.0	PUBLIC	PLWptjpDqazOzTAvihnt0PZpLX-bj0JJh2
 313	xr 50sMusic radio	100.0		PLWptjpDqazOyfS8v9Aq1GUrzFYV6xhx2y
 95	xr 50sMusic	616.0		PLWptjpDqazOwCLs4ZOeyb_Lg4IgAGlg2L
 193	xr 2020smusic radio	191.0		PLWptjpDqazOwUp6grtZJrXrg_Y-LwGRs3
@@ -267,7 +267,7 @@
 251	xr 2000smusic radio	934.0		PLWptjpDqazOy-vbmwKAZrMVmFBUnXuZ8Y
 97	xr 2000smusic	256.0		PLWptjpDqazOy7RFKfBT_FQeVxqUU8AVN1
 442	triphop bristol sound	77.0		PLWptjpDqazOxFCrdUIkdsOH19h6GJioGk
-445	trip hop radio	760.0	PRIVATE	PLWptjpDqazOyrCxoA4GO8IzRmRLWMCm4x
+445	trip hop radio	759.0		PLWptjpDqazOyrCxoA4GO8IzRmRLWMCm4x
 432	trip hop & Ambien® radio	987.0		PLWptjpDqazOwalP7RzT3zRfQL1yIU_GEa
 121	trip hop & Ambien®	235.0		PLWptjpDqazOywHU6xE8u41--r5GkvmvdK
 183	trip hop	406.0	PUBLIC	PLWptjpDqazOxzC2520-Dwn3Ug-r5UpaGp
@@ -296,7 +296,7 @@
 476	rock proto metal	29.0		PLWptjpDqazOwWjZCjuR5jlwrJYwVPY_7S
 141	rock pop 66-69 radio	135.0		PLWptjpDqazOwA3CMbfckmqaxWoSUrdlRs
 85	rock pop 66-69	237.0		PLWptjpDqazOzEQFgINDFrZfmEXzpRLWQx
-37	rock pop 50s-60s top	2509.0	PUBLIC	PLK_anBBbF_Wo
+37	rock pop 50s-60s top	2508.0	PUBLIC	PLK_anBBbF_Wo
 525	rock modern chill	671.0	PUBLIC	PLWptjpDqazOx_oQp1XIOyfRq0FRRppsOV
 38	rock live classic	742.0		PLbekvyzt94Bk
 180	rock krautrock	259.0		PLWptjpDqazOzX3Vl0sTRvYdRhwWKo2L4Z
@@ -317,7 +317,7 @@
 131	rock 1970s classic	1080.0	PUBLIC	PLWptjpDqazOzUfaj7nFStEH0GtT1Bd5_Q
 503	rock 1969 Woodstock	38.0		PLWptjpDqazOw5ClOt8OCwB1aF7ClVeo60
 463	rock 1967 Monterey Pop Festival	42.0		PLWptjpDqazOxzSKVQVxysY8lj_7SDCIO5
-140	rock 1960s classic	949.0	PUBLIC	PLWptjpDqazOyzOJkPqPNOLc2d55DYxACN
+140	rock 1960s classic	948.0	PUBLIC	PLWptjpDqazOyzOJkPqPNOLc2d55DYxACN
 491	rock 1960s baroque	15.0		PLWptjpDqazOyHKGk1ne0-_4cj8S79oLUc
 499	rock 1950s roots radio	394.0	PRIVATE	PLWptjpDqazOxgPRm2XzXiGc9MqydHQqzu
 426	rock 1950s roots	342.0		PLWptjpDqazOxYbrMZLHelpeyp9_69YO2c
@@ -373,7 +373,7 @@
 69	indie twang	41.0		PLDsdY14asSrM
 327	indie sleeze	46.0		PLWptjpDqazOy9gIDO6itVzQo1dI90mZBk
 39	indie rock 2000s top	719.0		PLXiU3V5Ej2TA
-2	indie loose	1756.0	PUBLIC	PLWptjpDqazOygyoaRpT447v7SENKpPNfi
+5	indie loose	1756.0	PUBLIC	PLWptjpDqazOygyoaRpT447v7SENKpPNfi
 68	indie krill vibe	545.0		PLWptjpDqazOx_3UfI2hhpXc9PlSRD0-CD
 40	indie jonestown tremor control vibe top	257.0		PLHgzBaoHq_KI
 73	indie folk	326.0		PLWptjpDqazOzUx53oyA5Z7HEPhf3tH8Us
@@ -478,7 +478,7 @@
 143	beats Soulful Instrumentals	226.0		PLWptjpDqazOwxE09skYhWGeX_XSdXQSr9
 459	beats 2010s wonky LA scene	420.0	PUBLIC	PLWptjpDqazOzLLRGA9sSRR0ZSu54kWdOX
 406	beats	1296.0	PUBLIC	PLWptjpDqazOy1zgyOtbr6RhFOBz9GLlqq
-1	azz not like 0	3174.0	PRIVATE	PLWptjpDqazOzXVGZ4OcnjuyhfAyiCkLWP
+4	azz not like 0	3174.0	PRIVATE	PLWptjpDqazOzXVGZ4OcnjuyhfAyiCkLWP
 239	ambient radio	560.0		PLWptjpDqazOyFC3gyE5CRnpUtYwvSePzA
 422	ambient modular synths	36.0		PLWptjpDqazOzmBnEk3XiVJXPz5UDQg8X9
 189	ambient modern radio	290.0	PRIVATE	PLWptjpDqazOwJtnBqWuVdLzhSA5iZGgnw
@@ -492,10 +492,9 @@
 545	ambient BOC	41.0		PLWptjpDqazOzITeP_G67GYyhln2-XDjjp
 127	ambient	958.0		PLWptjpDqazOwWbU2NWZVGHllM-zoc9Mmy
 544	ambiant electro	65.0		PLWptjpDqazOzjaFOAlWV37AywCmro60ET
-135	Soulful Rhythms and Classic Funk		PUBLIC	
 466	Soul Classic Sunshine	94.0		PLWptjpDqazOybH3v1mhwlVP5MXl-Dsklw
 231	Shoegaze	368.0		PLWptjpDqazOx0rD-T35zZyEBsmnOGlWZu
-133	Roots Reggae Vibes		PUBLIC	
+135	Roots Reggae Vibrations		PUBLIC	
 509	Rock modern The New Age of Classic radio	84.0		PLWptjpDqazOzYSmQJUBVPoXqUPfHsOGy-
 520	Rock Sand Dunes & Guitars	31.0		PLWptjpDqazOwUOAIQGKwxi9_Rp7GpYaI9
 150	Rock 1980s Pop New Wave	363.0		PLWptjpDqazOzog1yirwwXPidAuuZA4cal
@@ -535,6 +534,7 @@
 409	Grunge	103.0		PLWptjpDqazOysy5vqtqIBohfyYHH2BQmc
 277	Folk radio	596.0		PLWptjpDqazOxVYGzs9mh2U9xhh9_fFjlw
 81	Folk	622.0		PLWptjpDqazOwLX6Rge-x2VTjGdK5wkjsP
+133	Downtempo Slacker Grooves		PUBLIC	
 347	Discover Mix		PUBLIC	
 496	Chillwave	366.0		PLWptjpDqazOwbfd6Yg0tJiNaZvqygicv_
 523	Chill Supermix		PUBLIC	
